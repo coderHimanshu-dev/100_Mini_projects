@@ -85,7 +85,7 @@ function showQuestion() {
   answerDisabled = false;
   const currentQuestion = quizQuestions[currentQuestionIndex];
   currentQuestionSpan.textContent = currentQuestionIndex + 1;
-  const progressPercent = (currentQuestion / quizQuestions.length) * 100;
+  const progressPercent =  ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
   progressBar.style.width = progressPercent + "%";
 
   questionText.textContent = currentQuestion.question;
@@ -112,7 +112,7 @@ function selectAnswer(event) {
   Array.from(answersContainer.children).forEach((button) => {
     if (button.dataset.correct === "true") {
       button.classList.add("correct");
-    } else if(button === selectedButton) {
+    } else if (button === selectedButton) {
       button.classList.add("incorrect");
     }
   });
@@ -125,31 +125,30 @@ function selectAnswer(event) {
 
     if (currentQuestionIndex < quizQuestions.length) {
       showQuestion();
-    }else{
-        showResult();
+    } else {
+      showResult();
     }
   }, 1000);
-
 }
 
-function showResult(){
-    quizScreen.classList.remove("active");
-    resultScreen.classList.add("active");
-    finalScoreSpan.textContent = score;
+function showResult() {
+  quizScreen.classList.remove("active");
+  resultScreen.classList.add("active");
+  finalScoreSpan.textContent = score;
 
-    const percentage = (score/quizQuestions.length) * 100;
+  const percentage = (score / quizQuestions.length) * 100;
 
-    if(percentage == 100){
-        resultMessage.textContent = "Perfect, You're a genius";
-    }else if(percentage >=80){
-         resultMessage.textContent = "Great job! You know you stuff";
-    }else if(percentage >=60){
-         resultMessage.textContent = "Good efforts! keep learning!";
-    }else if(percentage >=40){
-         resultMessage.textContent = "Not bad! Try again to improve";
-    }else{
-        resultMessage.textContent = "Keep studying! You'll get better!";
-    }
+  if (percentage == 100) {
+    resultMessage.textContent = "Perfect, You're a genius";
+  } else if (percentage >= 80) {
+    resultMessage.textContent = "Great job! You know you stuff";
+  } else if (percentage >= 60) {
+    resultMessage.textContent = "Good efforts! keep learning!";
+  } else if (percentage >= 40) {
+    resultMessage.textContent = "Not bad! Try again to improve";
+  } else {
+    resultMessage.textContent = "Keep studying! You'll get better!";
+  }
 }
 
 function restartQuiz() {
